@@ -1,8 +1,6 @@
-Here is a **clean and accurate Mermaid diagram** showing the structure of the **React Fiber Tree**—how work-in-progress fibers relate to the current Fiber tree, parents, children, and siblings.
 
----
 
-# 🌳 **React Fiber Tree — Mermaid Diagram**
+### **React Fiber Tree**
 
 ```mermaid
 graph TD
@@ -31,9 +29,8 @@ graph TD
     B_wip --> E_wip((WIP Footer Fiber))
 ```
 
----
 
-# 🔍 **Explanation (Very Concise)**
+
 
 ### **React maintains two Fiber trees:**
 
@@ -56,28 +53,19 @@ React builds the **WIP tree** fiber-by-fiber.
 
 The WIP tree becomes the new **current** tree.
 
----
 
-If you want, I can also draw:
-✅ Fiber node internal fields
-✅ How alternate pointers work (current ↔ wip)
-✅ How reconciliation walks the fiber tree
-Just tell me!
-Here is a **clear and very concise explanation** of every component shown in the Fiber Tree diagram.
-I will explain their role **in a real React app** *and* how they appear in the **Fiber tree**.
 
----
 
-# 🌳 **Fiber Tree Components Explained**
+
+### **Fiber Tree Components Explained**
 
 The Fiber tree mirrors your React component hierarchy.
 Each component in the UI becomes a **Fiber node**.
 
-Below is the explanation of each component from the diagram.
 
----
 
-## **1. Root Fiber (HostRootFiber)**
+
+### **1. Root Fiber (HostRootFiber)**
 
 **Role in App:**
 
@@ -93,9 +81,9 @@ Below is the explanation of each component from the diagram.
   * Current fiber tree
   * Work-in-progress tree
 
----
 
-## **2. App Component**
+
+### **2. App Component**
 
 **Role in App:**
 
@@ -107,11 +95,11 @@ Below is the explanation of each component from the diagram.
 * Child of Root Fiber.
 * Parent of Header, Content, Footer fibers.
 
----
 
-# 🧩 **Layout Components**
 
-## **3. Header Component**
+###  **Layout Components**
+
+### **3. Header Component**
 
 **Role in UI:**
 
@@ -126,9 +114,9 @@ Below is the explanation of each component from the diagram.
 * Child of `<App />`.
 * Parent to `Logo` and `Nav` fibers.
 
----
 
-## **4. Content Component**
+
+### **4. Content Component**
 
 **Role in UI:**
 
@@ -144,9 +132,9 @@ Below is the explanation of each component from the diagram.
 * Sibling of Header and Footer.
 * Parent of Sidebar and MainBody fibers.
 
----
 
-## **5. Footer Component**
+
+### **5. Footer Component**
 
 **Role in UI:**
 
@@ -161,11 +149,11 @@ Below is the explanation of each component from the diagram.
 * Sibling of Header and Content.
 * Parent of a `Copyright`.
 
----
 
-# 🔹 **Subcomponents**
 
-## **6. Logo Component**
+### **Subcomponents**
+
+### **6. Logo Component**
 
 **Role in UI:**
 
@@ -175,9 +163,9 @@ Below is the explanation of each component from the diagram.
 
 * Child of Header Fiber.
 
----
 
-## **7. Nav Component**
+
+### **7. Nav Component**
 
 **Role in UI:**
 
@@ -187,9 +175,9 @@ Below is the explanation of each component from the diagram.
 
 * Sibling of Logo Fiber.
 
----
 
-## **8. Sidebar Component**
+
+### **8. Sidebar Component**
 
 **Role in UI:**
 
@@ -199,9 +187,9 @@ Below is the explanation of each component from the diagram.
 
 * Child of Content Component.
 
----
 
-## **9. MainBody Component**
+
+### **9. MainBody Component**
 
 **Role in UI:**
 
@@ -213,9 +201,9 @@ Below is the explanation of each component from the diagram.
 * Sibling of Sidebar.
 * Parent of Section and Article fibers.
 
----
 
-## **10. Section Component**
+
+### **10. Section Component**
 
 **Role in UI:**
 
@@ -225,9 +213,9 @@ Below is the explanation of each component from the diagram.
 
 * Child of MainBody.
 
----
 
-## **11. Article Component**
+
+### **11. Article Component**
 
 **Role in UI:**
 
@@ -237,9 +225,9 @@ Below is the explanation of each component from the diagram.
 
 * Sibling of Section.
 
----
 
-## **12. Copyright**
+
+### **12. Copyright**
 
 **Role in UI:**
 
@@ -249,9 +237,9 @@ Below is the explanation of each component from the diagram.
 
 * Child of Footer.
 
----
 
-# 🧠 **Important Notes**
+
+
 
 * Every React component = one Fiber node.
 
@@ -268,21 +256,7 @@ Below is the explanation of each component from the diagram.
 * The Fiber tree is not the DOM tree.
   It is a **Data structure React uses to schedule, reconcile, and commit changes**.
 
----
 
-If you want, I can also draw:
-✅ Fiber node internal fields
-✅ How fiber child/sibling/return pointers work
-✅ How reconciliation walks the fiber tree step-by-step
-Just ask!
-React renders the **root component**, but the **root component alone cannot describe the whole UI**.
-The root is just the *entry point* — the rest of the UI must be broken into smaller components for React to work efficiently.
-
-Here is the **short, precise explanation**:
-
----
-
-# ✅ **Why do we need Header, Footer, and other components if React already renders the Root?**
 
 ### **1. Root component only returns a tree. It does not *create* the tree.**
 
