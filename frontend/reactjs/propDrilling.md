@@ -1,12 +1,9 @@
 
 
-### ⚙️ **Prop Drilling (Definition):**
+###  **Prop Drilling (Definition):**
 
 **Prop drilling** is when you pass data through **multiple intermediate components** that don’t need it, just to get it to a **deeply nested child**.
 
----
-
-###  **Example:**
 
 ```jsx
 function App() {
@@ -25,33 +22,28 @@ function Child({ user }) {
 
 Here, `Parent` doesn’t use `user`, but it still passes it to `Child` → that’s **prop drilling**.
 
----
 
-### ⚡ **Why It’s a Problem:**
+
 
 * Leads to **tightly coupled components**.
 * Makes the code **hard to maintain**.
 * Every intermediate component must know about props it doesn’t need.
 
----
 
-### ✅ **Alternatives:**
+
+### Fix
 
 * **React Context API** (for global or shared state).
 * **State management libraries** like Redux, Zustand, or Recoil.
 
----
-
-Would you like me to ask a **medium React question** about **Context vs Redux** next?
 
 
-Perfect follow-up 👏
 
-Here’s how you can use the **React Context API** to avoid **prop drilling**:
+### use the **React Context API** to avoid **prop drilling**:
 
----
 
-### ⚙️ **Step-by-Step Example:**
+
+
 
 ```jsx
 import React, { createContext, useContext } from "react";
