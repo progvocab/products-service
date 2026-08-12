@@ -1,10 +1,11 @@
-### **🔹 Events in ReactJS**
+### **Events in ReactJS**
 In React, events work similarly to DOM events but have a **synthetic event system** that ensures **cross-browser compatibility** and improves performance.
 
----
 
-## **🔹 Handling Events in React**
-### **✅ Example: Handling a Click Event**
+
+### **Handling Events in React**
+### **Handling a Click Event**
+
 ```jsx
 import React from 'react';
 
@@ -22,12 +23,13 @@ export default Button;
 - In React, event handlers are written in **camelCase** (`onClick` instead of `onclick`).  
 - You **pass a function** as an event handler, **not a string** (`onClick={handleClick}` instead of `onClick="handleClick()"`).  
 
----
 
-## **🔹 Synthetic Events in React**
+
+### **Synthetic Events in React**
+
 React uses **Synthetic Events**, which are a **wrapper around native events** to provide consistent behavior across browsers.
 
-### **✅ Example: Synthetic Event Object**
+### **Synthetic Event Object**
 ```jsx
 function InputBox() {
   function handleChange(event) {
@@ -43,10 +45,10 @@ export default InputBox;
 - **Performance optimization** (React reuses event objects).  
 - **Cross-browser consistency** (avoids browser-specific quirks).  
 
----
 
-## **🔹 Passing Arguments to Event Handlers**
-### **✅ Example: Pass Parameters to Event Handler**
+
+### **Passing Arguments to Event Handlers**
+### **Pass Parameters to Event Handler**
 ```jsx
 function Greeting() {
   function sayHello(name) {
@@ -62,12 +64,12 @@ export default Greeting;
 - Ensures the function **receives arguments** properly.  
 - Avoids unnecessary function execution during rendering.  
 
----
 
-## **🔹 Event Binding in React**
+
+### **Event Binding in React**
 In class components, you need to **bind event handlers** to the correct `this` context.
 
-### **✅ Example: Binding `this` in Class Components**
+### **Binding `this` in Class Components**
 ```jsx
 import React, { Component } from 'react';
 
@@ -100,9 +102,9 @@ handleClick = () => {
 };
 ```
 
----
 
-## **🔹 Common React Events**
+
+### **Common React Events**
 | **Event** | **Description** |
 |-----------|---------------|
 | `onClick` | Click event |
@@ -114,12 +116,12 @@ handleClick = () => {
 | `onBlur` | Input loses focus |
 | `onScroll` | Scroll event |
 
----
 
-## **🔹 Prevent Default Behavior**
+
+### **Prevent Default Behavior**
 React events provide an event object, which can be used to **prevent default behavior**.
 
-### **✅ Example: Preventing Form Submission**
+### **Preventing Form Submission**
 ```jsx
 function Form() {
   function handleSubmit(event) {
@@ -137,9 +139,9 @@ function Form() {
 export default Form;
 ```
 
----
 
-## **🚀 Summary**
+
+
 - Events in React use **camelCase** (e.g., `onClick` instead of `onclick`).
 - React **wraps native events** with **Synthetic Events** for consistency.
 - You **pass functions** as event handlers, not strings.
@@ -147,4 +149,3 @@ export default Form;
 - Use **`event.preventDefault()`** to stop default actions (e.g., form submission).
 - Class components require **explicit event binding** (`this.handleClick = this.handleClick.bind(this)`).
 
-Would you like examples of **advanced event handling**, such as **debouncing, throttling, or event delegation**?
