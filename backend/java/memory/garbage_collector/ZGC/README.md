@@ -1,11 +1,10 @@
-Great question 🚀 Let’s go deep into **Z Garbage Collector (ZGC)**, how it works, how the heap is structured, and what other memory areas exist in the JVM.
 
----
 
-# 1. **ZGC Overview**
+
 
 - “Z” stands for “Zero” pause
 * **Option**: `-XX:+UseZGC`
+* Latency Optimized Garbage Collector
 * **Goal**: Ultra-low latency → GC pauses are typically **< 1ms**, even for heaps up to **multi-terabytes**.
 * **Key properties**:
 
@@ -15,14 +14,16 @@ Great question 🚀 Let’s go deep into **Z Garbage Collector (ZGC)**, how it w
   * **Compacting**: Always keeps heap defragmented (no fragmentation issues).
   * **Scalable**: Designed for very large heaps and multi-core CPUs.
 
----
+> Use Parallel GC for Throughput Optimized GC
+> 
+> Use G1 for a balence between Latency and Throughput
 
-# 2. **Heap Division in ZGC**
+### **Heap Division**
 
 Unlike Serial, Parallel, or G1, ZGC does **not divide heap into Young/Old generations**.
 Instead, it uses a **region-based heap** model:
 
-### 📌 Heap Layout in ZGC
+
 
 ```
 +----------------------------------------------------+
@@ -42,9 +43,8 @@ Instead, it uses a **region-based heap** model:
   * Up to 2TB heap → regions are 2MB, 32MB, 256MB.
   * This makes ZGC scalable to multi-terabyte heaps.
 
----
 
-# 3. **How ZGC Works**
+
 
 ZGC uses **concurrent phases** and **colored pointers**:
 
@@ -69,9 +69,9 @@ ZGC uses **concurrent phases** and **colored pointers**:
    * Minimal STW pauses (\~sub-millisecond) for initial bookkeeping (like root scanning).
    * All heavy lifting (marking, relocation) is **concurrent**.
 
----
 
-# 4. **Other JVM Memory Areas**
+
+
 
 ZGC only changes how the **heap** is managed.
 Other memory areas remain the same:
@@ -85,8 +85,7 @@ Other memory areas remain the same:
 | **Native Method Stack** | For JNI/native calls (C/C++ code).                               |
 | **Code Cache**          | Stores JIT-compiled bytecode → native machine instructions.      |
 
----
-
+ 
 # 5. **ZGC vs Traditional GCs**
 
 | Aspect        | Traditional GCs (Serial, Parallel, G1) | ZGC                     |
@@ -97,24 +96,13 @@ Other memory areas remain the same:
 | Fragmentation | Possible (needs compaction pauses)     | None (always compacted) |
 | Scale         | GBs → 100s of GBs                      | Multi-TB heaps          |
 
----
-
-✅ **In summary**:
 
 * ZGC uses a **region-based heap (small, medium, large regions)** instead of Young/Old generations.
 * Uses **colored pointers + load barriers** to allow **concurrent relocation** with **tiny pause times**.
 * Other memory areas (Metaspace, Stacks, PC, Code Cache) are the same as in other collectors.
 
----
-
-Would you like me to also create a **diagram showing ZGC heap regions + how an object moves between regions with load barriers**? That usually makes ZGC’s mechanism super clear.
 
 
-Sure! Let’s do a detailed **comparison of ZGC vs G1 Garbage Collector in Java**. I’ll break it down carefully, covering architecture, performance, and use cases.
-
----
-
-## **1️⃣ Overview**
 
 | Feature             | **G1 (Garbage-First GC)**                         | **ZGC (Z Garbage Collector)**                                                  |
 | ------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------ |
