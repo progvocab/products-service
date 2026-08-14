@@ -2,6 +2,10 @@
 
 # Java Memory Management 
 
+* [Tuning Garbage Collector](tuning_GC.md)
+* [Heuristics](Heuristics.md)
+* [Optimization Techniques](optimization.md)
+
 ```
           +-----------------------------------+
           |          JVM Memory Model         |
