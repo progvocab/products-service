@@ -1,6 +1,6 @@
 
 
-### **JVM-internals-only table** (no language-level or library-level features).
+### **JVM-internals table** 
 
 
 | Java Version      | JVM Internal Features Added                          | JVM Enhancements / Tuning                          | JVM Features Deprecated / Removed                         |
@@ -22,7 +22,7 @@
 | **Java 22**       | Structured Concurrency runtime                       | Vector API iteration, JIT tuning                   | Finalization scheduled for removal                        |
 | **Java 23**       | Class-File API (replace ASM dependency patterns)     | G1/ZGC/OpenJ9 improvements; VThread runtime tuning | Finalization disabled by default                          |
 
-### **Java language–syntax–only features table** 
+### **Java language–syntax features table** 
  
 
 | Java Version      | New Language Syntax Introduced                                       | Syntax Enhancements                             | Syntax Deprecated / Removed                                              |
@@ -44,8 +44,32 @@
 | **Java 22**       | No new syntax                                                        | Stream-like pattern updates (not syntax)        | No syntax removed                                                        |
 | **Java 23**       | No new major syntax                                                  | Class-File API (not language syntax)            | Finalization removed → affects old finalize() usage but not syntax       |
 
+**JIT/C2/C1 improvements**
 
- 
+ | Java Version | JIT / C1 / C2 Improvements                                                                                                                                                                                             |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Java 8**   | **C2:** Major improvements to escape analysis, inlining, loop optimizations. **C1:** Better profiling and tiered compilation. **JIT:** Improved tiered compilation (`C1 → C2`) became the common server-mode strategy. |
+| **Java 9**   | **JIT:** Improved intrinsic support and compiler optimizations. **C2:** Better loop optimizations and escape analysis. **C1:** Improved compilation performance.                                                       |
+| **Java 10**  | **C2:** Improvements to loop optimizations and compiler performance. **JIT:** Better handling of profiling information.                                                                                                |
+| **Java 11**  | **C2:** Improved vectorization, loop optimizations and intrinsic implementations. **C1:** Faster compilation. **JIT:** Better startup/throughput balance.                                                              |
+| **Java 12**  | **C2:** Further improvements to escape analysis and loop optimizations. **JIT:** Better compiler performance and profiling.                                                                                            |
+| **Java 13**  | **C2:** Improvements in loop optimizations and vectorization. **JIT:** Better compilation efficiency.                                                                                                                  |
+| **Java 14**  | **C2:** Improved escape analysis and scalar replacement. **JIT:** Better inlining and intrinsic optimizations.                                                                                                         |
+| **Java 15**  | **C2:** Continued improvements to escape analysis, vectorization and intrinsic handling. **C1:** Compilation improvements.                                                                                             |
+| **Java 16**  | **C2:** Significant compiler improvements, including better vectorization. **JIT:** Better support for new platform features.                                                                                          |
+| **Java 17**  | **C2:** Continued improvements in loop optimizations, vectorization and intrinsics. **JIT:** Better compilation and profiling. **C1:** Various compiler performance improvements.                                      |
+| **Java 18**  | **C2:** Improvements to vectorization and compiler optimizations. **JIT:** Better compilation performance.                                                                                                             |
+| **Java 19**  | **C2:** Improvements supporting modern CPU instructions and vector operations. **JIT:** Continued optimization of compilation and profiling.                                                                           |
+| **Java 20**  | **C2:** Improvements to vectorization, escape analysis and loop optimizations. **JIT:** Compiler refinements.                                                                                                          |
+| **Java 21**  | **C2:** Further vectorization and optimization improvements. **JIT:** Better performance for modern Java language/runtime features. **C1:** Compilation refinements.                                                   |
+| **Java 22**  | **C2:** Continued improvements in vectorization, loop optimizations and intrinsics. **JIT:** Better optimization of modern Java constructs.                                                                            |
+| **Java 23**  | **C2:** Ongoing improvements in vectorization, inlining and escape analysis. **JIT:** Compiler performance and optimization refinements.                                                                               |
+| **Java 24**  | **C2:** Continued optimization and vectorization improvements. **JIT:** Better compilation and runtime optimization.                                                                                                   |
+| **Java 25**  | **C2:** Continued work on optimization, vectorization, escape analysis and compiler performance. **JIT:** Ongoing improvements to compilation and runtime performance.                                                 |
+
+**takeaway:**
+`C1 = fast compilation + moderate optimization` → `C2 = slower compilation + aggressive optimization` → **Tiered Compilation = C1 first, then C2 using runtime profiling information.**
+
 
 
 
@@ -53,7 +77,7 @@ More:
 
 * A **Mermaid timeline of JVM evolution**
 * A **separate table only for GC evolution across versions**
-* A **separate table only for JIT/C2/C1 improvements**
+
  
 * A separate table **only for pattern matching–related features**
 * A **syntax-only cheat sheet** with examples
