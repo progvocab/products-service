@@ -79,15 +79,65 @@ W_{\\text{new}}=W_{\\text{old}}-\\eta\\nabla L
 
 ![4.3.3 Partial Derivatives and Gradients: The Directions of Change in Multivariable Functions | AI Roads](https://images.openai.com/static-rsc-4/k4tRBQvQq4o3for40XmfnuEcScrVf9Zj-Yq2_Z-HKCb3Y-LgMg-DvkN6LUX-SAUmPghZsNZ6knIl8Z8lAugcbMoGRLPgLEgWXhr5fYKKnzzI_Q480D8lOocHBF5DdE6ewrDZytniE27H4zzTjassUnt9H9WEl1L0xmNaDH4Lut1IED3UaTZO5JBW5z2X28kg?purpose=fullsize)
 
-### Three corrections to your understanding
 
-* We don't necessarily increase weights; we update them. Some increase, others decrease.
+* We  update weights. Some increase, others decrease.
 
-* We calculate gradients from the loss function, not directly from the error.
+* We calculate gradients from the loss function.
 
-* The dot product measures the rate of change along a chosen direction. It is not required to calculate the gradient or perform standard gradient descent.
+* The dot product measures the rate of change along a chosen direction.
 
-One more important point: In Logistic Regression, the gradient can be calculated directly using matrix operations. We don't need to numerically calculate each partial derivative separately.
+Generally,  In Logistic Regression, the gradient can be calculated directly using matrix operations. We don't need to numerically calculate each partial derivative separately.
+
+
+Convergence means the model has reached a point where further weight updates produce very little improvement in the loss.
+
+There are three common ways to identify it.
+
+### 1\. Change in loss becomes very small
+
+Compare loss between consecutive iterations:
+
+|L_{t}-L_{t-1}|<\\epsilon
+
+For example, if the tolerance is 0.0001:
+
+| Iteration | Loss    | Loss change |
+| --------- | ------- | ----------- |
+| 1         | 0.8500  | —           |
+| 2         | 0.7200  | 0.1300      |
+| 3         | 0.6950  | 0.0250      |
+| 4         | 0.6932  | 0.0018      |
+| 5         | 0.69315 | 0.00005     |
+
+At iteration 5, the loss change is below the tolerance.
+
+### 2\. Gradient magnitude approaches zero
+
+\\|\\nabla L(W)\\|<\\epsilon
+
+This means the slope is very small, so the model has little direction left in which to reduce the loss locally.
+
+### 3\. Weight updates become very small
+
+\\|W_{new}-W_{old}\\|<\\epsilon
+
+The optimizer is barely changing the weights.
+
+### What happens in Scikit-learn?
+
+For example:
+
+```python
+LogisticRegression(
+    solver="lbfgs",
+    max_iter=1000,
+    tol=0.0001
+)
+```
+
+The solver uses its convergence criteria based on the gradient, rather than simply checking whether consecutive losses differ by less than `tol`.
+
+Important: Convergence does not necessarily mean the global minimum has been found. It means the optimizer has satisfied its stopping criteria.
 
 
 
