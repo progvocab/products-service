@@ -32,6 +32,62 @@ Example: **With a learning rate of 0.1, the solver updates weights by moving 10%
 * Iterations are controlled by **optimizer convergence**, not explicit epochs (in libraries like scikit-learn).
 
 
+### Using solver Gradient Descent 
+
+
+
+
+### Gradient descent: one iteration
+
+1\. Initialize weights: Start with random or zero weights.
+
+2\. Forward pass: Use the current weights to calculate predictions.
+
+\\hat y=\\sigma(XW+b)
+
+3\. Calculate error/loss: Compare predictions with actual labels using binary cross-entropy.
+
+L=-\\frac{1}{N}\\sum_{i=1}^{N}
+\[y_i\\log(\\hat y_i)+(1-y_i)\\log(1-\\hat y_i)\]
+
+4\. Calculate gradients: Compute partial derivatives of the loss with respect to every weight.
+
+\\nabla L=
+\\begin{bmatrix}
+\\frac{\\partial L}{\\partial w_1}\\\\
+\\frac{\\partial L}{\\partial w_2}\\\\
+\\vdots
+\\end{bmatrix}
+
+5\. Find descent direction: Take the negative gradient.
+
+d=-\\nabla L
+
+If you want a unit-length direction, normalize it:
+
+d=\\frac{-\\nabla L}{\\|\\nabla L\\|}
+
+Standard gradient descent does not need this normalization.
+
+6\. Update weights:
+
+W_{\\text{new}}=W_{\\text{old}}-\\eta\\nabla L
+
+7\. Repeat until convergence or the maximum number of iterations is reached.
+
+### Visualizing the process
+
+![4.3.3 Partial Derivatives and Gradients: The Directions of Change in Multivariable Functions | AI Roads](https://images.openai.com/static-rsc-4/k4tRBQvQq4o3for40XmfnuEcScrVf9Zj-Yq2_Z-HKCb3Y-LgMg-DvkN6LUX-SAUmPghZsNZ6knIl8Z8lAugcbMoGRLPgLEgWXhr5fYKKnzzI_Q480D8lOocHBF5DdE6ewrDZytniE27H4zzTjassUnt9H9WEl1L0xmNaDH4Lut1IED3UaTZO5JBW5z2X28kg?purpose=fullsize)
+
+### Three corrections to your understanding
+
+* We don't necessarily increase weights; we update them. Some increase, others decrease.
+
+* We calculate gradients from the loss function, not directly from the error.
+
+* The dot product measures the rate of change along a chosen direction. It is not required to calculate the gradient or perform standard gradient descent.
+
+One more important point: In Logistic Regression, the gradient can be calculated directly using matrix operations. We don't need to numerically calculate each partial derivative separately.
 
 
 
